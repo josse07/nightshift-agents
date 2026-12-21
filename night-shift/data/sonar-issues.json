@@ -1,0 +1,50 @@
+{
+  "project": "nimbus-nightshift",
+  "fetchedAt": "static-fixture",
+  "issues": [
+    {
+      "key": "NIMBUS-SONAR-1042",
+      "rule": "typescript:S2068",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "component": "src/auth/session.ts",
+      "line": 47,
+      "message": "Hard-coded credentials are security-sensitive; use a secret from the environment instead.",
+      "effort": "15min",
+      "status": "OPEN"
+    },
+    {
+      "key": "NIMBUS-SONAR-1043",
+      "rule": "typescript:S3776",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "component": "src/scheduler/dispatch.ts",
+      "line": 118,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 24 to the 15 allowed.",
+      "effort": "40min",
+      "status": "OPEN"
+    },
+    {
+      "key": "NIMBUS-SONAR-1044",
+      "rule": "typescript:S1854",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "src/reports/format.ts",
+      "line": 73,
+      "message": "Remove this useless assignment to local variable 'draft'.",
+      "effort": "5min",
+      "status": "OPEN"
+    },
+    {
+      "key": "NIMBUS-SONAR-1045",
+      "rule": "typescript:S108",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "component": "src/scheduler/retry.ts",
+      "line": 29,
+      "message": "Either remove or fill this block of code (empty catch).",
+      "effort": "5min",
+      "status": "OPEN"
+    }
+  ]
+}

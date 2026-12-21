@@ -5,3 +5,8 @@
 node_modules/
 dist/
 .env
+
+# Night Shift run artifacts: keep the logs/reports (submittable), ignore the
+# private resumable checkpoints and temp files.
+runs/*.state.json
+runs/*.state.json.tmp
