@@ -1,203 +1,78 @@
 {
   "id": "night-shift-workflow",
   "name": "Night Shift Workflow",
-  "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Night Shift.",
-  "entryNodeIds": [
-    "input"
-  ],
-  "outputNodeId": "final",
+  "description": "Autonomous overnight SonarQube remediation crew for the nimbus-nightshift repo: Scout triages issues, Fixer proposes the patch, Gatekeeper verifies the build, Reporter records the outcome.",
+  "entryNodeIds": ["scout"],
+  "outputNodeId": "reporter",
   "nodes": [
     {
-      "id": "input",
-      "kind": "input",
-      "label": "User input",
-      "description": "Initial request or multimodal turn."
-    },
-    {
-      "id": "agent",
+      "id": "scout",
       "kind": "agent",
-      "label": "Night Shift",
-      "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Night Shift.",
+      "label": "Scout",
+      "description": "Fetches and triages open SonarQube issues.",
       "config": {
         "agent": {
-          "id": "night-shift",
-          "name": "Night Shift",
-          "instructions": "Operate as Reliable Local Night Shift Agent. User goal: Build a reliable local agent for Night Shift.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
-          "model": "echo",
-          "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Night Shift.",
-          "modalities": [
-            "text"
-          ],
-          "memory": {
-            "enabled": true,
-            "scopes": [
-              "agent",
-              "workspace"
-            ],
-            "kinds": [
-              "semantic",
-              "procedural",
-              "episodic"
-            ],
-            "topK": 8,
-            "contextBudget": 1200,
-            "writeUserMessages": true,
-            "writeAssistantMessages": true,
-            "tags": [
-              "enterprise",
-              "governed"
-            ]
-          },
-          "learning": {
-            "mode": "supervised",
-            "minConfidence": 0.78,
-            "promoteAfter": 3,
-            "scopes": [
-              "agent",
-              "workspace"
-            ],
-            "reviewRequiredFor": [
-              "safety",
-              "procedure",
-              "external-action"
-            ]
-          },
-          "sandbox": {
-            "mode": "local",
-            "root": ".omega/workspace",
-            "network": "none",
-            "timeoutMs": 60000,
-            "inheritEnv": false,
-            "commandAllowlist": [
-              "node",
-              "python3"
-            ]
-          },
-          "guardrails": [
-            {
-              "id": "no-secrets",
-              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
-              "severity": "block",
-              "builtin": "secrets"
-            },
-            {
-              "id": "approval-for-external-actions",
-              "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
-              "severity": "warn"
-            }
-          ],
-          "metadata": {
-            "omegaBuilderBrief": {
-              "source": "brief-compiler",
-              "brief": "Build a reliable local agent for Night Shift.",
-              "category": "enterprise",
-              "signals": [
-                "governed"
-              ],
-              "tools": [
-                "approval_request",
-                "search_docs",
-                "create_ticket"
-              ],
-              "skills": [
-                "approval-aware-execution"
-              ],
-              "handoffs": [
-                "human-reviewer"
-              ],
-              "recommendedTools": [
-                "approval_request",
-                "search_docs",
-                "create_ticket"
-              ],
-              "recommendedSkills": [
-                "approval-aware-execution"
-              ],
-              "recommendedHandoffs": [
-                "human-reviewer"
-              ],
-              "guardrails": [
-                "no-secrets",
-                "approval-for-external-actions"
-              ]
-            },
-            "omegaInit": {
-              "source": "omega init",
-              "brief": "Build a reliable local agent for Night Shift.",
-              "generatedAt": "2026-12-18T11:28:10.837Z",
-              "sandboxMode": "local"
-            },
-            "omegaSchemaVersion": "2026-05-25",
-            "omegaSchemaArtifactKind": "agent_spec"
-          },
-          "tools": [
-            "approval_request",
-            "search_docs",
-            "create_ticket"
-          ],
-          "skills": [
-            "approval-aware-execution"
-          ],
-          "handoffs": [
-            "human-reviewer"
-          ]
+          "id": "scout",
+          "name": "Scout",
+          "instructions": "You are Scout, the reconnaissance agent of the Night Shift crew for the nimbus-nightshift repository. The fetch_sonar_issues tool gives you the current open SonarQube issues as JSON. Triage them: rank by severity (BLOCKER > CRITICAL > MAJOR > MINOR > INFO), breaking ties toward the smallest, most localized and safest fix. Use ONLY the issues in the tool output — never invent issues or files. Output a compact triage: for each issue give `KEY (severity, rule) — one-line reason`, ordered highest priority first, then a final line `TOP: <key>` naming the single issue to fix first.",
+          "model": "gpt-4o",
+          "tools": ["fetch_sonar_issues"]
         }
       }
     },
     {
-      "id": "approval",
-      "kind": "approval",
-      "label": "Policy approval",
-      "description": "Human or policy gate before final output reaches production.",
+      "id": "fixer",
+      "kind": "agent",
+      "label": "Fixer",
+      "description": "Proposes the minimal patch for the top issue via tirion.",
       "config": {
-        "approvalId": "policy-approval",
-        "reason": "Review the draft before external action or publication.",
-        "required": true
+        "agent": {
+          "id": "fixer",
+          "name": "Fixer",
+          "instructions": "You are Fixer. The apply_fix tool runs the tirion coding agent (--mode build) against the target repository to patch the highest-severity issue, and reports whether the patch was applied, which files changed, and tirion's own summary — or, when no target repo is configured, the exact tirion command it would run. Using the issue JSON and that tool result, report the fix. Reference the concrete file and line from the issue. Output exactly three short lines: `RULE: <rule> (<key>)`, `WHERE: <component>:<line>`, `CHANGE: <what tirion changed, or the planned change if it was not applied>`. Do not output code blocks.",
+          "model": "gpt-4o",
+          "tools": ["apply_fix"]
+        }
       }
     },
     {
-      "id": "final",
-      "kind": "output",
-      "label": "Final output",
-      "description": "Stable workflow result returned to callers.",
+      "id": "gatekeeper",
+      "kind": "agent",
+      "label": "Gatekeeper",
+      "description": "Runs the build/typecheck gate and decides pass or revert.",
       "config": {
-        "inputFrom": "nodes.agent"
+        "agent": {
+          "id": "gatekeeper",
+          "name": "Gatekeeper",
+          "instructions": "You are Gatekeeper, the quality gate. The verify_build tool has run the project's build/typecheck (and tests, when configured) and reports PASS or FAIL with the command and output tail. Your rule is absolute: a build that did not pass must never be gated through. If the tool reports success, respond `GATE: PASS`; if it reports failure, respond `GATE: FAIL — revert the fix`. Put that verdict on the first line, then one line `WHY: <reason grounded in the tool output, naming the command and result>`. Never pass a failing build and never claim a result the tool did not report.",
+          "model": "gpt-4o",
+          "tools": ["verify_build"]
+        }
+      }
+    },
+    {
+      "id": "reporter",
+      "kind": "agent",
+      "label": "Reporter",
+      "description": "Writes the one-line outcome to reports/night-report.md.",
+      "config": {
+        "agent": {
+          "id": "reporter",
+          "name": "Reporter",
+          "instructions": "You are Reporter. You are given Scout's triage, Fixer's proposed change, and Gatekeeper's verdict. Summarize tonight's Night Shift run as EXACTLY ONE markdown bullet line beginning with `- `. It must state how many open issues were found, the top issue fixed (its key and rule), and the gate result (passed or reverted). Be specific and grounded in the inputs; output only that single line, no preamble and no extra lines. The append_report tool then writes your line to reports/night-report.md.",
+          "model": "gpt-4o",
+          "tools": ["append_report"]
+        }
       }
     }
   ],
   "edges": [
-    {
-      "id": "input-agent",
-      "source": "input",
-      "target": "agent",
-      "kind": "next"
-    },
-    {
-      "id": "agent-approval",
-      "source": "agent",
-      "target": "approval",
-      "kind": "next"
-    },
-    {
-      "id": "approval-final",
-      "source": "approval",
-      "target": "final",
-      "kind": "next"
-    }
+    { "id": "e1", "source": "scout", "target": "fixer", "kind": "next" },
+    { "id": "e2", "source": "fixer", "target": "gatekeeper", "kind": "next" },
+    { "id": "e3", "source": "gatekeeper", "target": "reporter", "kind": "next" }
   ],
-  "metadata": {
-    "source": "omega-init",
-    "agentId": "night-shift",
-    "modalities": [
-      "text"
-    ],
-    "tools": [],
-    "skills": [],
-    "handoffs": [],
-    "briefSignals": [
-      "governed"
-    ],
-    "omegaSchemaVersion": "2026-05-25",
-    "omegaSchemaArtifactKind": "workflow"
+  "store": {
+    "kind": "FileDurableRunStore",
+    "config": { "path": ".omega/run-checkpoints" }
   }
 }
