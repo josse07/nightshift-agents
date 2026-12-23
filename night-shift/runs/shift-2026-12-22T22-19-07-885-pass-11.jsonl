@@ -1,0 +1,10 @@
+{"ts":"2026-12-23T00:54:59.941Z","type":"start","input":"nightly nimbus triage","completed":[]}
+{"ts":"2026-12-23T00:54:59.942Z","type":"stage_start","stage":"scout"}
+{"ts":"2026-12-23T00:55:07.302Z","type":"workflow.checkpointed","stage":"scout","next":"fixer","runId":"durable_run_221fd4e8-1595-4d32-9a0b-66c7777668a6"}
+{"ts":"2026-12-23T00:55:07.304Z","type":"stage_start","stage":"fixer"}
+{"ts":"2026-12-23T00:55:11.895Z","type":"workflow.checkpointed","stage":"fixer","next":"gatekeeper","runId":"durable_run_2b45b652-3fd5-4a5e-80f0-f0c16ec39666"}
+{"ts":"2026-12-23T00:55:11.901Z","type":"stage_start","stage":"gatekeeper"}
+{"ts":"2026-12-23T00:55:22.161Z","type":"workflow.checkpointed","stage":"gatekeeper","next":"reporter","runId":"durable_run_0d0a9d0c-93ce-4cc4-bb01-ec93a4862bfa"}
+{"ts":"2026-12-23T00:55:22.164Z","type":"stage_start","stage":"reporter"}
+{"ts":"2026-12-23T00:55:27.776Z","type":"workflow.checkpointed","stage":"reporter","next":null,"runId":"durable_run_c35e878d-9eb9-4881-998a-e92e101fb5bd"}
+{"ts":"2026-12-23T00:55:27.783Z","type":"done"}

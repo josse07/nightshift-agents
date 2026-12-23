@@ -1,0 +1,3 @@
+{"ts":"2026-12-23T02:40:35.932Z","type":"start","input":"nightly nimbus triage","completed":[]}
+{"ts":"2026-12-23T02:40:35.934Z","type":"stage_start","stage":"scout"}
+{"ts":"2026-12-23T02:40:35.951Z","type":"error","error":"fetch failed"}

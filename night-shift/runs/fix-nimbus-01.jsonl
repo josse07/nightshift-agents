@@ -1,0 +1,10 @@
+{"ts":"2026-12-21T18:13:52.274Z","type":"start","input":"fix top nimbus issue","completed":[]}
+{"ts":"2026-12-21T18:13:52.275Z","type":"stage_start","stage":"scout"}
+{"ts":"2026-12-21T18:14:03.340Z","type":"workflow.checkpointed","stage":"scout","next":"fixer","runId":"durable_run_14fb484e-e4ea-4416-824e-a834849318d5"}
+{"ts":"2026-12-21T18:14:03.344Z","type":"stage_start","stage":"fixer"}
+{"ts":"2026-12-21T18:18:23.356Z","type":"workflow.checkpointed","stage":"fixer","next":"gatekeeper","runId":"durable_run_627c7c37-91a4-4c8c-991b-6a4d998ae7b8"}
+{"ts":"2026-12-21T18:18:23.359Z","type":"stage_start","stage":"gatekeeper"}
+{"ts":"2026-12-21T18:18:30.040Z","type":"workflow.checkpointed","stage":"gatekeeper","next":"reporter","runId":"durable_run_d8d99fcc-523e-4b9c-814e-6645f006f354"}
+{"ts":"2026-12-21T18:18:30.043Z","type":"stage_start","stage":"reporter"}
+{"ts":"2026-12-21T18:18:35.747Z","type":"workflow.checkpointed","stage":"reporter","next":null,"runId":"durable_run_3ad472d7-c805-47a7-9cfe-243816f3a3de"}
+{"ts":"2026-12-21T18:18:35.755Z","type":"done"}

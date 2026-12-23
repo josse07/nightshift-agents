@@ -100,6 +100,9 @@ Get-Content runs/drill.jsonl
 For a deterministic test (no manual timing), set `NIGHT_SHIFT_CRASH_BEFORE=gatekeeper` to exit before
 that stage.
 
+A full worked walkthrough of a real crash → resume run (against the live SonarCloud project), with the
+event-log proof, is in [`DEMO.md`](DEMO.md).
+
 ## What gets written
 
 | Path | What |
